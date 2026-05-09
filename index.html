@@ -8,7 +8,8 @@
 
 <!-- iOS PWA installation hints -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Greeting Card" />
 
 <!-- Favicon: purple pastel gradient + waving hand (universal greeting) -->
@@ -81,7 +82,11 @@
     z-index: 1;
     flex-shrink: 0;
     text-align: center;
-    padding: max(env(safe-area-inset-top), clamp(8px, 2vw, 32px)) 12px 4px;
+    padding:
+      max(env(safe-area-inset-top), clamp(8px, 2vw, 32px))
+      max(env(safe-area-inset-right), 12px)
+      4px
+      max(env(safe-area-inset-left), 12px);
   }
   .banner {
     display: inline-block;
@@ -115,7 +120,11 @@
     max-width: 1100px;
     width: 100%;
     margin: 0 auto;
-    padding: clamp(6px, 1.5vw, 16px) clamp(8px, 2vw, 24px) clamp(4px, 1vw, 12px);
+    padding:
+      clamp(6px, 1.5vw, 16px)
+      max(env(safe-area-inset-right), clamp(8px, 2vw, 24px))
+      clamp(4px, 1vw, 12px)
+      max(env(safe-area-inset-left), clamp(8px, 2vw, 24px));
     display: flex;
     align-items: stretch;
     justify-content: stretch;
@@ -228,7 +237,11 @@
     background: rgba(75, 50, 120, .45);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
-    padding: 16px;
+    padding:
+      max(env(safe-area-inset-top), 16px)
+      max(env(safe-area-inset-right), 16px)
+      max(env(safe-area-inset-bottom), 16px)
+      max(env(safe-area-inset-left), 16px);
     animation: fade-in .35s ease both;
   }
   .modal.open { display: flex; }
@@ -453,7 +466,11 @@
     font-size: clamp(9px, 1.6vw, 12px);
     opacity: .55;
     z-index: 1;
-    padding: 4px 8px max(4px, env(safe-area-inset-bottom));
+    padding:
+      4px
+      max(env(safe-area-inset-right), 8px)
+      max(env(safe-area-inset-bottom), 4px)
+      max(env(safe-area-inset-left), 8px);
   }
 
   @media (prefers-reduced-motion: reduce) {
