@@ -15,8 +15,58 @@
 <!-- Favicon: purple pastel gradient + waving hand (universal greeting) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e9d5ff'/%3E%3Cstop offset='1' stop-color='%23b39ddb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle'%3E%F0%9F%91%8B%3C/text%3E%3C/svg%3E" />
 
-<!-- Apple touch icon for iOS home screen -->
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e9d5ff'/%3E%3Cstop offset='1' stop-color='%23b39ddb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23g)'/%3E%3Ctext x='40' y='52' font-size='22' opacity='.6'%3E%E2%9C%A8%3C/text%3E%3Ctext x='148' y='152' font-size='22' opacity='.6'%3E%E2%AD%90%3C/text%3E%3Ctext x='90' y='122' font-size='110' text-anchor='middle'%3E%F0%9F%91%8B%3C/text%3E%3C/svg%3E" />
+<!-- Apple touch icon for iOS home screen.
+     iOS only supports PNG/JPEG/GIF here (NOT SVG), so we generate a PNG
+     via canvas at runtime to keep this a single-file HTML. -->
+<script>
+(() => {
+  const SIZE = 180;
+  const canvas = document.createElement('canvas');
+  canvas.width = SIZE;
+  canvas.height = SIZE;
+  const ctx = canvas.getContext('2d');
+
+  // Pastel purple gradient (matches theme-color)
+  const g = ctx.createLinearGradient(0, 0, 0, SIZE);
+  g.addColorStop(0, '#e9d5ff');
+  g.addColorStop(1, '#b39ddb');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, SIZE, SIZE);
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const emojiFont = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+
+  // Decorative twinkles
+  ctx.globalAlpha = 0.55;
+  ctx.font = `22px ${emojiFont}`;
+  ctx.fillText('✨', 32, 36);
+  ctx.fillText('⭐', 148, 144);
+  ctx.globalAlpha = 1;
+
+  // Wave emoji
+  ctx.font = `110px ${emojiFont}`;
+  ctx.fillText('👋', SIZE / 2, SIZE / 2 + 4);
+
+  const dataUrl = canvas.toDataURL('image/png');
+
+  // iOS picks the closest size match; emit common variants.
+  [120, 152, 167, 180].forEach(s => {
+    const link = document.createElement('link');
+    link.rel = 'apple-touch-icon';
+    link.setAttribute('sizes', `${s}x${s}`);
+    if (s === SIZE) {
+      link.href = dataUrl;
+    } else {
+      const c = document.createElement('canvas');
+      c.width = s; c.height = s;
+      c.getContext('2d').drawImage(canvas, 0, 0, s, s);
+      link.href = c.toDataURL('image/png');
+    }
+    document.head.appendChild(link);
+  });
+})();
+</script>
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
