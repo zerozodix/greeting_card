@@ -3,25 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#ffb703" />
+<meta name="theme-color" content="#2d6cdf" />
 <title>Good Morning Cards for Kids</title>
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
-<link rel="manifest" href='data:application/manifest+json,{"name":"Good Morning Cards","short_name":"Morning","start_url":".","display":"standalone","background_color":"%23fff3b0","theme_color":"%23ffb703","orientation":"portrait","icons":[{"src":"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22><rect width=%22192%22 height=%22192%22 rx=%2240%22 fill=%22%23ffb703%22/><text x=%2250%25%22 y=%2253%25%22 font-size=%22120%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>%E2%98%80%EF%B8%8F</text></svg>","sizes":"192x192","type":"image/svg+xml","purpose":"any"},{"src":"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22><rect width=%22512%22 height=%22512%22 rx=%22100%22 fill=%22%23ffb703%22/><text x=%2250%25%22 y=%2253%25%22 font-size=%22320%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>%E2%98%80%EF%B8%8F</text></svg>","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}]}' />
+<link rel="manifest" href='data:application/manifest+json,{"name":"Good Morning Cards","short_name":"Morning","start_url":".","display":"standalone","background_color":"%23eaf3ff","theme_color":"%232d6cdf","orientation":"portrait","icons":[{"src":"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22><rect width=%22192%22 height=%22192%22 rx=%2240%22 fill=%22%232d6cdf%22/><text x=%2250%25%22 y=%2253%25%22 font-size=%22120%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>%E2%98%80%EF%B8%8F</text></svg>","sizes":"192x192","type":"image/svg+xml","purpose":"any"}]}' />
 
 <style>
   *, *::before, *::after { box-sizing: border-box; }
 
   :root {
-    --bg-1: #fff3b0;
-    --bg-2: #ffd6a5;
-    --bg-3: #caffbf;
-    --accent: #ffb703;
-    --accent-dark: #fb8500;
-    --ink: #4a3c1a;
+    --pocket: #2d6cdf;
+    --pocket-dark: #1f4fa6;
+    --ink: #2c2c2c;
     --card: #ffffff;
-    --shadow: 0 10px 30px rgba(255, 138, 0, .25);
   }
 
   html, body {
@@ -30,152 +27,141 @@
     min-height: 100%;
     font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', system-ui, sans-serif;
     color: var(--ink);
-    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #e8f3ff 0%, transparent 70%),
+      radial-gradient(1200px 600px at -10% 110%, #fff7d6 0%, transparent 70%),
+      linear-gradient(180deg, #f5fbff 0%, #ffffff 100%);
     background-attachment: fixed;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Floating sky decorations */
-  .sky {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 0;
-  }
-  .cloud, .star {
-    position: absolute;
-    font-size: clamp(28px, 5vw, 48px);
-    opacity: .85;
-    animation: drift 22s linear infinite;
-    will-change: transform;
-  }
-  .cloud:nth-child(1) { top: 8%; left: -10%; animation-duration: 28s; }
+  /* Sky decorations */
+  .sky { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .cloud, .twinkle-bg { position: absolute; font-size: clamp(28px, 5vw, 48px); opacity: .85; will-change: transform; }
+  .cloud { animation: drift 28s linear infinite; }
+  .cloud:nth-child(1) { top: 8%;  left: -10%; animation-duration: 28s; }
   .cloud:nth-child(2) { top: 22%; left: -15%; animation-duration: 36s; animation-delay: -8s; font-size: clamp(36px, 7vw, 64px); }
   .cloud:nth-child(3) { top: 60%; left: -20%; animation-duration: 32s; animation-delay: -16s; }
   .cloud:nth-child(4) { top: 80%; left: -10%; animation-duration: 40s; animation-delay: -4s; }
-  .star { animation: twinkle 2.6s ease-in-out infinite; }
-  .star:nth-child(5) { top: 14%; right: 8%; animation-delay: 0s; }
-  .star:nth-child(6) { top: 70%; right: 12%; animation-delay: .8s; }
-  .star:nth-child(7) { top: 40%; right: 4%; animation-delay: 1.6s; }
+  .twinkle-bg { animation: twink 2.6s ease-in-out infinite; }
+  .twinkle-bg:nth-child(5) { top: 14%; right: 8%; }
+  .twinkle-bg:nth-child(6) { top: 70%; right: 12%; animation-delay: .8s; }
+  .twinkle-bg:nth-child(7) { top: 40%; right: 4%;  animation-delay: 1.6s; }
   @keyframes drift { from { transform: translateX(0); } to { transform: translateX(130vw); } }
-  @keyframes twinkle { 0%,100% { transform: scale(1); opacity: .6; } 50% { transform: scale(1.25); opacity: 1; } }
+  @keyframes twink { 0%,100% { transform: scale(1); opacity: .55; } 50% { transform: scale(1.25); opacity: 1; } }
 
-  /* Header */
+  /* Header banner */
   header {
     position: relative;
     z-index: 1;
     text-align: center;
     padding: clamp(20px, 4vw, 40px) 16px 8px;
   }
-  header h1 {
-    margin: 0;
-    font-size: clamp(28px, 6vw, 56px);
-    color: var(--accent-dark);
-    text-shadow: 2px 2px 0 #fff, 4px 4px 0 rgba(0,0,0,.08);
+  .banner {
+    display: inline-block;
+    background: #fff;
+    border: 4px solid var(--pocket);
+    border-radius: 16px;
+    padding: 10px clamp(18px, 4vw, 36px);
+    box-shadow: 0 8px 0 var(--pocket-dark), 0 12px 24px rgba(0,0,0,.15);
     animation: bounce-in .9s cubic-bezier(.34,1.56,.64,1) both;
   }
-  header p {
-    margin: 8px 0 0;
-    font-size: clamp(14px, 2.6vw, 20px);
-    opacity: .85;
-    animation: fade-up .8s .2s both;
-  }
-  .sun-emoji {
-    display: inline-block;
-    animation: spin 8s linear infinite;
-  }
+  .banner h1 { margin: 0; font-size: clamp(28px, 6vw, 56px); line-height: 1.1; font-weight: 900; letter-spacing: 1px; }
+  .banner .word { display: inline-block; }
+  .banner .word + .word { margin-left: .35em; }
+  .banner .word span { display: inline-block; text-shadow: 2px 2px 0 #fff; }
+  .sun-emoji { display: inline-block; margin-right: .25em; animation: spin 8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes bounce-in {
     0% { transform: scale(.3); opacity: 0; }
-    50% { transform: scale(1.08); }
+    50% { transform: scale(1.06); }
     100% { transform: scale(1); opacity: 1; }
   }
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  header p { margin: 12px 0 0; font-size: clamp(14px, 2.6vw, 18px); opacity: .75; }
 
-  /* Grid */
+  /* Pocket-chart frame */
   main {
     position: relative;
     z-index: 1;
     max-width: 1100px;
-    margin: 0 auto;
-    padding: 16px clamp(12px, 3vw, 28px) 80px;
+    margin: 16px auto 0;
+    padding: 0 clamp(10px, 3vw, 24px) 80px;
+  }
+  .pocket {
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 6px, transparent 6px 12px),
+      linear-gradient(180deg, var(--pocket) 0%, var(--pocket-dark) 100%);
+    padding: clamp(14px, 3vw, 24px);
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 4px rgba(255,255,255,.18), 0 14px 30px rgba(0,0,0,.18);
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: clamp(12px, 2.5vw, 20px);
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(10px, 2vw, 16px);
   }
-  @media (min-width: 600px) {
-    .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
-  }
+  @media (min-width: 480px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 760px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1000px){ .grid { grid-template-columns: repeat(5, 1fr); } }
 
+  /* Card */
   .card {
     position: relative;
     background: var(--card);
-    border-radius: 22px;
-    padding: 18px 12px 16px;
-    text-align: center;
+    border-radius: 12px;
+    padding: 6px 6px 8px;
     cursor: pointer;
-    box-shadow: var(--shadow);
-    border: 3px solid transparent;
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    border: 4px solid var(--frame, #ffd166);
+    box-shadow: 0 6px 0 rgba(0,0,0,.12), 0 10px 18px rgba(0,0,0,.15);
+    transition: transform .25s ease, box-shadow .25s ease;
     animation: pop-in .6s cubic-bezier(.34,1.56,.64,1) both;
     user-select: none;
     overflow: hidden;
     font: inherit;
     color: inherit;
-  }
-  .card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 0%, rgba(255,183,3,.18), transparent 60%);
-    opacity: 0;
-    transition: opacity .3s ease;
-    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    aspect-ratio: 1 / 1.08;
   }
   .card:hover, .card:focus-visible {
-    transform: translateY(-6px) rotate(-1.5deg);
-    box-shadow: 0 16px 36px rgba(255,138,0,.35);
-    border-color: var(--accent);
+    transform: translateY(-4px) rotate(-1deg);
+    box-shadow: 0 10px 0 rgba(0,0,0,.12), 0 16px 28px rgba(0,0,0,.22);
     outline: none;
   }
-  .card:hover::before { opacity: 1; }
-  .card:active { transform: translateY(-2px) scale(.97); }
+  .card:active { transform: translateY(0) scale(.97); }
 
-  .card .emoji {
-    font-size: clamp(48px, 9vw, 72px);
-    display: block;
-    line-height: 1;
-    margin-bottom: 10px;
-    transition: transform .3s ease;
-  }
-  .card:hover .emoji { transform: scale(1.15) rotate(8deg); }
-
-  .card .label {
-    font-size: clamp(14px, 2.4vw, 18px);
+  .card-label {
+    text-align: center;
     font-weight: bold;
+    font-size: clamp(12px, 2.2vw, 17px);
     color: var(--ink);
+    line-height: 1.1;
+    padding: 2px 4px;
+  }
+  .card-scene {
+    flex: 1;
+    background: linear-gradient(160deg, #ffffff, #f4f8fb);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.05);
   }
 
   @keyframes pop-in {
-    from { opacity: 0; transform: scale(.6) translateY(20px); }
+    from { opacity: 0; transform: scale(.7) translateY(20px); }
     to { opacity: 1; transform: scale(1) translateY(0); }
   }
-  .card:nth-child(1) { animation-delay: .05s; }
-  .card:nth-child(2) { animation-delay: .10s; }
-  .card:nth-child(3) { animation-delay: .15s; }
-  .card:nth-child(4) { animation-delay: .20s; }
-  .card:nth-child(5) { animation-delay: .25s; }
-  .card:nth-child(6) { animation-delay: .30s; }
-  .card:nth-child(7) { animation-delay: .35s; }
-  .card:nth-child(8) { animation-delay: .40s; }
-  .card:nth-child(9) { animation-delay: .45s; }
+  .card:nth-child(1)  { animation-delay: .05s; }
+  .card:nth-child(2)  { animation-delay: .10s; }
+  .card:nth-child(3)  { animation-delay: .15s; }
+  .card:nth-child(4)  { animation-delay: .20s; }
+  .card:nth-child(5)  { animation-delay: .25s; }
+  .card:nth-child(6)  { animation-delay: .30s; }
+  .card:nth-child(7)  { animation-delay: .35s; }
+  .card:nth-child(8)  { animation-delay: .40s; }
+  .card:nth-child(9)  { animation-delay: .45s; }
   .card:nth-child(10) { animation-delay: .50s; }
 
   /* Modal */
@@ -186,7 +172,7 @@
     display: none;
     align-items: center;
     justify-content: center;
-    background: rgba(74, 60, 26, .55);
+    background: rgba(20, 30, 60, .55);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     padding: 16px;
@@ -197,13 +183,14 @@
 
   .modal-card {
     position: relative;
-    background: linear-gradient(160deg, #fffbe6, #ffe8a3);
-    border-radius: 28px;
-    padding: clamp(24px, 5vw, 40px) clamp(20px, 5vw, 48px);
+    background: #fff;
+    border-radius: 24px;
+    border: 6px solid var(--frame, #ffd166);
+    padding: clamp(20px, 4vw, 32px) clamp(16px, 4vw, 36px);
     max-width: 560px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 25px 60px rgba(0,0,0,.35), inset 0 0 0 4px rgba(255,255,255,.6);
+    box-shadow: 0 25px 60px rgba(0,0,0,.35);
     animation: zoom-in .55s cubic-bezier(.2, 1.3, .4, 1) both;
     overflow: hidden;
   }
@@ -212,16 +199,22 @@
     60% { transform: scale(1.06) rotate(2deg); opacity: 1; }
     100% { transform: scale(1) rotate(0); opacity: 1; }
   }
-
+  .modal-scene {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    max-height: 50vh;
+    margin: 0 auto;
+    position: relative;
+  }
   .modal-card h2 {
-    margin: 8px 0 0;
+    margin: 6px 0 0;
     font-size: clamp(28px, 6vw, 44px);
-    color: var(--accent-dark);
+    color: var(--frame, #1f4fa6);
     text-shadow: 2px 2px 0 #fff;
   }
 
   .modal-actions {
-    margin-top: 22px;
+    margin-top: 18px;
     display: flex;
     gap: 10px;
     justify-content: center;
@@ -235,294 +228,175 @@
     padding: 12px 22px;
     border-radius: 999px;
     cursor: pointer;
-    background: var(--accent);
+    background: var(--frame, #ffb703);
     color: #fff;
-    box-shadow: 0 6px 0 var(--accent-dark), 0 10px 20px rgba(0,0,0,.15);
+    box-shadow: 0 6px 0 rgba(0,0,0,.18), 0 10px 20px rgba(0,0,0,.15);
     transition: transform .15s ease, box-shadow .15s ease;
   }
   .btn:hover { transform: translateY(-2px); }
-  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
   .btn.secondary {
     background: #fff;
-    color: var(--accent-dark);
-    box-shadow: 0 6px 0 #e0a800, 0 10px 20px rgba(0,0,0,.1);
+    color: var(--frame, #1f4fa6);
+    box-shadow: 0 6px 0 rgba(0,0,0,.12), 0 10px 20px rgba(0,0,0,.1);
+    border: 2px solid var(--frame, #1f4fa6);
   }
-  .btn.secondary:active { box-shadow: 0 2px 0 #e0a800; }
 
   .close-x {
     position: absolute;
-    top: 10px;
-    right: 14px;
+    top: 8px;
+    right: 12px;
     background: transparent;
     border: none;
     font-size: 28px;
     cursor: pointer;
-    color: var(--accent-dark);
+    color: var(--frame, #1f4fa6);
     width: 40px;
     height: 40px;
     border-radius: 50%;
     transition: background .2s, transform .2s;
     z-index: 5;
   }
-  .close-x:hover { background: rgba(251,133,0,.15); transform: rotate(90deg); }
+  .close-x:hover { background: rgba(0,0,0,.08); transform: rotate(90deg); }
 
-  .confetti {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    border-radius: inherit;
-  }
+  .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
   .confetti span {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 10px;
-    height: 14px;
+    top: 50%; left: 50%;
+    width: 10px; height: 14px;
     border-radius: 2px;
     opacity: 0;
     animation: confetti-burst 1.4s ease-out forwards;
   }
   @keyframes confetti-burst {
-    0% { transform: translate(-50%, -50%) scale(.4); opacity: 1; }
+    0%   { transform: translate(-50%, -50%) scale(.4); opacity: 1; }
     100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)); opacity: 0; }
   }
 
-  /* === SCENE: shared === */
+  /* === Scene layout (used by both cards and modal) === */
   .scene {
     position: relative;
-    height: clamp(180px, 38vw, 260px);
-    margin: 0 auto;
     width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4%;
   }
-  .scene .bubble {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    background: white;
-    padding: 6px 16px;
-    border-radius: 999px;
-    font-size: clamp(16px, 3.6vw, 24px);
-    font-weight: bold;
-    color: var(--accent-dark);
-    box-shadow: 0 4px 10px rgba(0,0,0,.12);
-    white-space: nowrap;
-    animation: pop-bubble .7s .25s cubic-bezier(.34,1.56,.64,1) backwards;
-    z-index: 3;
-  }
-  @keyframes pop-bubble {
-    0% { transform: translate(-50%, 12px) scale(0); opacity: 0; }
-    100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
-  }
+  .scene img { display: block; }
 
-  .scene .left, .scene .right {
-    position: absolute;
-    bottom: 8px;
-    font-size: clamp(64px, 14vw, 100px);
-    line-height: 1;
-    filter: drop-shadow(0 6px 6px rgba(0,0,0,.12));
+  .solo {
+    width: 60%;
+    max-width: 220px;
+    height: auto;
   }
-  .scene .left { left: 8%; }
-  .scene .right { right: 8%; }
-  .scene .center {
+  .duo {
+    display: inline-flex;
+    width: 36%;
+    max-width: 130px;
+  }
+  .duo img { width: 100%; height: auto; }
+  .duo.mirror img { transform: scaleX(-1); }
+
+  .accent-spark {
     position: absolute;
+    left: 50%;
     top: 50%;
-    left: 50%;
-    font-size: clamp(110px, 24vw, 200px);
-    line-height: 1;
-    filter: drop-shadow(0 8px 12px rgba(0,0,0,.15));
-    transform: translate(-50%,-50%);
-  }
-
-  /* === HELLO === */
-  .scene.hello .left  { animation: bob 1s ease-in-out infinite; }
-  .scene.hello .right { animation: bob 1s ease-in-out .5s infinite; }
-  .scene.hello .hand {
-    position: absolute;
-    bottom: clamp(60px, 12vw, 90px);
-    left: 22%;
-    font-size: clamp(40px, 9vw, 64px);
-    transform-origin: 50% 80%;
-    animation: wave-hand .7s ease-in-out infinite;
-    z-index: 2;
-  }
-  @keyframes wave-hand {
-    0%,100% { transform: rotate(-30deg); }
-    50% { transform: rotate(30deg); }
-  }
-  @keyframes bob {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-
-  /* === WAVE === */
-  .scene.wave .center {
-    transform-origin: 50% 75%;
-    animation: wave-big .8s ease-in-out infinite;
-  }
-  @keyframes wave-big {
-    0%,100% { transform: translate(-50%,-50%) rotate(-25deg); }
-    50%     { transform: translate(-50%,-50%) rotate(25deg); }
-  }
-
-  /* === BUMP (shared by Fist Bump and Elbow Bump) === */
-  .scene.elbow .left,  .scene.fistbump .left  { animation: bump-l-in .6s ease-out, bump-l-pulse 1.2s .6s ease-in-out infinite; }
-  .scene.elbow .right, .scene.fistbump .right { animation: bump-r-in .6s ease-out, bump-r-pulse 1.2s .6s ease-in-out infinite; }
-  @keyframes bump-l-in { from { transform: translateX(-120px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-  @keyframes bump-r-in { from { transform: translateX(120px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-  @keyframes bump-l-pulse { 0%,100% { transform: translateX(0); } 50% { transform: translateX(28px) scale(1.05); } }
-  @keyframes bump-r-pulse { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-28px) scale(1.05); } }
-  .scene.elbow .spark, .scene.fistbump .spark {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    font-size: clamp(40px, 9vw, 64px);
-    transform: translate(-50%,-50%) scale(0);
-    animation: spark-pulse 1.2s .6s ease-in-out infinite;
-  }
-  @keyframes spark-pulse {
-    0%,40%,100% { transform: translate(-50%,-50%) scale(0); opacity: 0; }
-    50%         { transform: translate(-50%,-50%) scale(1.3) rotate(20deg); opacity: 1; }
-  }
-
-  /* === HUG === */
-  .scene.hug .center { animation: hug-pulse 1.2s ease-in-out infinite; }
-  @keyframes hug-pulse {
-    0%,100% { transform: translate(-50%,-50%) scale(1); }
-    50%     { transform: translate(-50%,-50%) scale(1.1); }
-  }
-  .scene.hug .heart {
-    position: absolute;
-    bottom: 0;
-    font-size: clamp(24px, 5vw, 40px);
-    animation: heart-up 2.4s ease-out infinite;
+    width: 26%;
+    max-width: 90px;
+    transform: translate(-50%, -50%);
     opacity: 0;
   }
+  .accent-sparkle {
+    position: absolute;
+    width: 14%;
+    max-width: 42px;
+    height: auto;
+  }
+  .accent-sparkle.s-tl { top: 6%;     left: 4%; }
+  .accent-sparkle.s-tr { top: 6%;     right: 4%; }
+  .accent-sparkle.s-bl { bottom: 6%;  left: 4%; }
+  .accent-sparkle.s-br { bottom: 6%;  right: 4%; }
 
-  @keyframes heart-up {
-    0%   { transform: translateY(0) scale(.5); opacity: 0; }
+  .accent-heart {
+    position: absolute;
+    width: 12%;
+    max-width: 38px;
+    bottom: -4%;
+    opacity: 0;
+  }
+  .accent-heart.h1 { left: 30%; }
+  .accent-heart.h2 { left: 50%; }
+  .accent-heart.h3 { left: 70%; }
+
+  .bubble {
+    position: absolute;
+    top: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border: 2px solid var(--frame, #555);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: clamp(9px, 2vw, 16px);
+    font-weight: bold;
+    color: var(--frame, #333);
+    white-space: nowrap;
+    box-shadow: 0 3px 6px rgba(0,0,0,.1);
+    z-index: 4;
+    animation: pop-bubble .7s .25s cubic-bezier(.34,1.56,.64,1) backwards;
+  }
+  @keyframes pop-bubble {
+    0%   { transform: translate(-50%, 8px) scale(0); opacity: 0; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  }
+  /* Hide bubble in tiny card scenes — the card already has a label up top */
+  .card-scene .bubble { display: none; }
+
+  /* === Animations on scene parts === */
+  .a-bob    { animation: a-bob 1.8s ease-in-out infinite; }
+  @keyframes a-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6%); } }
+
+  .a-pulse  { animation: a-pulse 1.4s ease-in-out infinite; transform-origin: 50% 50%; }
+  @keyframes a-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+  .a-wave   { animation: a-wave .8s ease-in-out infinite; transform-origin: 50% 80%; }
+  @keyframes a-wave { 0%,100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+
+  .a-shake  { animation: a-shake .55s ease-in-out infinite; transform-origin: 50% 50%; }
+  @keyframes a-shake {
+    0%,100% { transform: translateY(0)   rotate(-3deg); }
+    50%     { transform: translateY(-5%) rotate(3deg); }
+  }
+
+  .a-bump-l { animation: a-bump-l 1.4s ease-in-out infinite; }
+  .a-bump-r { animation: a-bump-r 1.4s ease-in-out infinite; }
+  @keyframes a-bump-l { 0%,100% { transform: translateX(0); } 50% { transform: translateX(12%); } }
+  @keyframes a-bump-r { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-12%); } }
+
+  .a-spark  { animation: a-spark 1.4s ease-in-out infinite; }
+  @keyframes a-spark {
+    0%,40%,100% { transform: translate(-50%,-50%) scale(0)   rotate(0);    opacity: 0; }
+    50%         { transform: translate(-50%,-50%) scale(1.2) rotate(20deg); opacity: 1; }
+  }
+
+  .a-twinkle { animation: a-twinkle 1.6s ease-in-out infinite; transform-origin: 50% 50%; }
+  @keyframes a-twinkle {
+    0%,100% { transform: scale(.7); opacity: .55; }
+    50%     { transform: scale(1.2); opacity: 1; }
+  }
+
+  .a-heart   { animation: a-heart 2.4s ease-out infinite; }
+  @keyframes a-heart {
+    0%   { transform: translateY(0)     scale(.5); opacity: 0; }
     20%  { opacity: 1; }
-    100% { transform: translateY(-220px) scale(1.2); opacity: 0; }
-  }
-
-  /* === HANDSHAKE === */
-  .scene.handshake .center { animation: shake-up .5s ease-in-out infinite; }
-  @keyframes shake-up {
-    0%,100% { transform: translate(-50%,-50%) translateY(0) rotate(-2deg); }
-    50%     { transform: translate(-50%,-50%) translateY(-12px) rotate(2deg); }
-  }
-
-  /* === HIGH FIVE === */
-  .scene.highfive .left, .scene.highfive .right {
-    bottom: auto;
-    top: 50%;
-    font-size: clamp(80px, 18vw, 130px);
-  }
-  .scene.highfive .left  { left: 12%;  animation: hi5-l 1.4s ease-in-out infinite; }
-  .scene.highfive .right { right: 12%; animation: hi5-r 1.4s ease-in-out infinite; }
-  @keyframes hi5-l {
-    0%,100% { transform: translateY(-50%) translateX(-40px) rotate(-25deg); }
-    50%     { transform: translateY(-50%) translateX(0)     rotate(0deg); }
-  }
-  @keyframes hi5-r {
-    0%,100% { transform: translateY(-50%) translateX(40px)  rotate(25deg); }
-    50%     { transform: translateY(-50%) translateX(0)     rotate(0deg); }
-  }
-  .scene.highfive .burst {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    font-size: clamp(60px, 12vw, 90px);
-    animation: hi5-burst 1.4s ease-in-out infinite;
-  }
-  @keyframes hi5-burst {
-    0%,40%,100% { transform: translate(-50%,-50%) scale(0); opacity: 0; }
-    50%         { transform: translate(-50%,-50%) scale(1.3); opacity: 1; }
-  }
-
-  /* === HIP BUMP === */
-  .scene.hipbump .left, .scene.hipbump .right {
-    font-size: clamp(80px, 16vw, 120px);
-  }
-  .scene.hipbump .left  { animation: hip-l 1.5s ease-in-out infinite; }
-  .scene.hipbump .right { animation: hip-r 1.5s ease-in-out infinite; }
-  @keyframes hip-l {
-    0%,100% { transform: translateX(0) rotate(-3deg); }
-    50%     { transform: translateX(50px) rotate(3deg); }
-  }
-  @keyframes hip-r {
-    0%,100% { transform: translateX(0) rotate(3deg); }
-    50%     { transform: translateX(-50px) rotate(-3deg); }
-  }
-  .scene.hipbump .star {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    font-size: clamp(36px, 8vw, 56px);
-    animation: hip-star 1.5s ease-in-out infinite;
-  }
-  @keyframes hip-star {
-    0%,40%,100% { transform: translate(-50%,-50%) scale(0) rotate(0); opacity: 0; }
-    50%         { transform: translate(-50%,-50%) scale(1.3) rotate(180deg); opacity: 1; }
-  }
-
-  /* === SMILE === */
-  .scene.smile .center { animation: smile-bob 1.6s ease-in-out infinite; }
-  @keyframes smile-bob {
-    0%,100% { transform: translate(-50%,-50%) scale(1) rotate(-3deg); }
-    50%     { transform: translate(-50%,-50%) scale(1.06) rotate(3deg); }
-  }
-  .scene.smile .orbit {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-  }
-  .scene.smile .sparkle {
-    position: absolute;
-    width: 40px;
-    height: 40px;
-    margin-left: -20px;
-    margin-top: -20px;
-    text-align: center;
-    line-height: 40px;
-    font-size: clamp(28px, 5vw, 40px);
-    animation: orbit 5s linear infinite;
-  }
-  .scene.smile .sparkle:nth-child(2) { animation-delay: -1.25s; }
-  .scene.smile .sparkle:nth-child(3) { animation-delay: -2.5s; }
-  .scene.smile .sparkle:nth-child(4) { animation-delay: -3.75s; }
-  @keyframes orbit {
-    from { transform: rotate(0deg)   translateX(min(28vw, 130px)) rotate(0deg); }
-    to   { transform: rotate(360deg) translateX(min(28vw, 130px)) rotate(-360deg); }
-  }
-
-  /* === SALUTE === */
-  .scene.salute .center { animation: salute-stand 2s ease-in-out infinite; }
-  @keyframes salute-stand {
-    0%,100% { transform: translate(-50%,-50%) scale(1); }
-    50%     { transform: translate(-50%,-50%) scale(1.06); }
-  }
-  .scene.salute .flag {
-    position: absolute;
-    top: 18%;
-    right: 14%;
-    font-size: clamp(40px, 9vw, 64px);
-    transform-origin: 0% 80%;
-    animation: flag-wave 1.2s ease-in-out infinite;
-  }
-  @keyframes flag-wave {
-    0%,100% { transform: rotate(-12deg); }
-    50%     { transform: rotate(12deg); }
+    100% { transform: translateY(-180%) scale(1.2); opacity: 0; }
   }
 
   footer {
     position: fixed;
     bottom: 8px;
-    left: 0;
-    right: 0;
+    left: 0; right: 0;
     text-align: center;
     font-size: 12px;
     opacity: .55;
@@ -545,25 +419,33 @@
   <div class="cloud">☁️</div>
   <div class="cloud">☁️</div>
   <div class="cloud">☁️</div>
-  <div class="star">✨</div>
-  <div class="star">⭐</div>
-  <div class="star">✨</div>
+  <div class="twinkle-bg">✨</div>
+  <div class="twinkle-bg">⭐</div>
+  <div class="twinkle-bg">✨</div>
 </div>
 
 <header>
-  <h1><span class="sun-emoji">☀️</span> Good Morning Cards</h1>
+  <div class="banner">
+    <h1>
+      <span class="sun-emoji">☀️</span>
+      <span class="word" id="wordGood"></span>
+      <span class="word" id="wordMorning"></span>
+    </h1>
+  </div>
   <p>Tap a card to greet your friend!</p>
 </header>
 
 <main>
-  <div id="grid" class="grid" role="list"></div>
+  <div class="pocket">
+    <div id="grid" class="grid" role="list"></div>
+  </div>
 </main>
 
 <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-card">
+  <div class="modal-card" id="modalCard">
     <button class="close-x" id="closeBtn" aria-label="Close">×</button>
     <div class="confetti" id="confetti" aria-hidden="true"></div>
-    <div class="scene" id="scene" aria-hidden="true"></div>
+    <div class="modal-scene" id="scene" aria-hidden="true"></div>
     <h2 id="modalTitle">Hello!</h2>
     <div class="modal-actions">
       <button class="btn" id="anotherBtn">Another One 🎉</button>
@@ -572,94 +454,193 @@
   </div>
 </div>
 
-<footer>Made with ☀️ for kids • Installable as an app</footer>
+<footer>Made with ☀️ for kids • Icons: <a href="https://openmoji.org/" style="color:inherit">OpenMoji</a> (CC&nbsp;BY&#8209;SA&nbsp;4.0)</footer>
 
 <script>
 (() => {
-  // Ordered by how secure / low-pressure each greeting feels for a kid:
-  // no-contact emotional cues first → formal acknowledgments → light contact
-  // → playful body contact → closest/most-affectionate last.
+  // ---- OpenMoji image source ------------------------------------------------
+  // OpenMoji is a free, open-source emoji set licensed CC BY-SA 4.0.
+  // Served from jsDelivr CDN — single page reference, no bundled binaries.
+  const OM = 'https://cdn.jsdelivr.net/npm/openmoji@15.0.0/color/svg/';
+  const CP = {
+    '😊': '1F60A',
+    '👋': '1F44B',
+    '🙋': '1F64B',
+    '🫡': '1FAE1',
+    '👊': '1F44A',
+    '💪': '1F4AA',
+    '🤝': '1F91D',
+    '✋': '270B',
+    '🕺': '1F57A',
+    '💃': '1F483',
+    '🤗': '1F917',
+    '💥': '1F4A5',
+    '✨': '2728',
+    '⭐': '2B50',
+    '❤':  '2764',
+  };
+  const om = (emoji, cls = '', extra = '') => {
+    const cp = CP[emoji.replace('️', '')] || CP[emoji];
+    return `<img src="${OM}${cp}.svg" alt="${emoji}" class="${cls}" loading="lazy" ${extra}/>`;
+  };
+
+  // ---- Palette --------------------------------------------------------------
+  const PALETTE = ['#ef476f', '#ff9f1c', '#ffd166', '#06d6a0', '#4cc9f0',
+                   '#9b5de5', '#f72585', '#2ec4b6', '#ff6b6b', '#118ab2'];
+
+  // ---- Per-greeting scenes --------------------------------------------------
+  // Each function returns the inner HTML for a `.scene` (used in both cards and modal).
+  const SCENES = {
+    smile: () => `
+      <div class="scene">
+        ${om('✨', 'accent-sparkle s-tl a-twinkle')}
+        ${om('⭐', 'accent-sparkle s-tr a-twinkle', 'style="animation-delay:.4s"')}
+        ${om('✨', 'accent-sparkle s-bl a-twinkle', 'style="animation-delay:.8s"')}
+        ${om('⭐', 'accent-sparkle s-br a-twinkle', 'style="animation-delay:1.2s"')}
+        <img class="solo a-pulse" src="${OM}1F60A.svg" alt="😊" />
+        <div class="bubble">Smile!</div>
+      </div>`,
+
+    wave: () => `
+      <div class="scene">
+        <img class="solo a-wave" src="${OM}1F44B.svg" alt="👋" />
+        <div class="bubble">Hello!</div>
+      </div>`,
+
+    hello: () => `
+      <div class="scene">
+        <img class="solo a-bob" src="${OM}1F64B.svg" alt="🙋" />
+        <div class="bubble">Hi!</div>
+      </div>`,
+
+    salute: () => `
+      <div class="scene">
+        <img class="solo a-pulse" src="${OM}1FAE1.svg" alt="🫡" />
+        <div class="bubble">Salute!</div>
+      </div>`,
+
+    fistbump: () => `
+      <div class="scene">
+        <span class="duo a-bump-l">${om('👊')}</span>
+        <span class="duo mirror a-bump-r">${om('👊')}</span>
+        ${om('💥', 'accent-spark a-spark')}
+        <div class="bubble">Fist Bump!</div>
+      </div>`,
+
+    elbow: () => `
+      <div class="scene">
+        <span class="duo a-bump-l">${om('💪')}</span>
+        <span class="duo mirror a-bump-r">${om('💪')}</span>
+        ${om('✨', 'accent-spark a-spark')}
+        <div class="bubble">Elbow Bump!</div>
+      </div>`,
+
+    handshake: () => `
+      <div class="scene">
+        <img class="solo a-shake" src="${OM}1F91D.svg" alt="🤝" />
+        <div class="bubble">Nice to meet you!</div>
+      </div>`,
+
+    highfive: () => `
+      <div class="scene">
+        <span class="duo a-bump-l">${om('✋')}</span>
+        <span class="duo mirror a-bump-r">${om('✋')}</span>
+        ${om('💥', 'accent-spark a-spark')}
+        <div class="bubble">High Five!</div>
+      </div>`,
+
+    hipbump: () => `
+      <div class="scene">
+        <span class="duo a-bump-l">${om('💃')}</span>
+        <span class="duo a-bump-r">${om('🕺')}</span>
+        ${om('✨', 'accent-spark a-spark')}
+        <div class="bubble">Hip Bump!</div>
+      </div>`,
+
+    hug: () => `
+      <div class="scene">
+        <img class="solo a-pulse" src="${OM}1F917.svg" alt="🤗" />
+        ${om('❤', 'accent-heart h1 a-heart')}
+        ${om('❤', 'accent-heart h2 a-heart', 'style="animation-delay:.6s"')}
+        ${om('❤', 'accent-heart h3 a-heart', 'style="animation-delay:1.2s"')}
+        <div class="bubble">Big Hug!</div>
+      </div>`,
+  };
+
+  // ---- Greeting list (ordered by emotional comfort for kids) ----------------
   const greetings = [
-    { key: 'smile',     title: 'Smile',       cardEmoji: '😊', bubble: 'Smile!' },
-    { key: 'wave',      title: 'Wave',        cardEmoji: '🙋', bubble: 'Hello!' },
-    { key: 'hello',     title: 'Say Hello',   cardEmoji: '👋', bubble: 'Hi!' },
-    { key: 'salute',    title: 'Salute',      cardEmoji: '🫡', bubble: 'Salute!' },
-    { key: 'fistbump',  title: 'Fist Bump',   cardEmoji: '👊', bubble: 'Fist Bump!' },
-    { key: 'elbow',     title: 'Elbow Bump',  cardEmoji: '💪', bubble: 'Bump!' },
-    { key: 'handshake', title: 'Handshake',   cardEmoji: '🤝', bubble: 'Nice to meet you!' },
-    { key: 'highfive',  title: 'High Five',   cardEmoji: '🙌', bubble: 'High Five!' },
-    { key: 'hipbump',   title: 'Hip Bump',    cardEmoji: '🕺', bubble: 'Hip Bump!' },
-    { key: 'hug',       title: 'Hug',         cardEmoji: '🤗', bubble: 'Big Hug!' }
+    { key: 'smile',     title: 'Smile' },
+    { key: 'wave',      title: 'Wave' },
+    { key: 'hello',     title: 'Say Hello' },
+    { key: 'salute',    title: 'Salute' },
+    { key: 'fistbump',  title: 'Fist Bump' },
+    { key: 'elbow',     title: 'Elbow Bump' },
+    { key: 'handshake', title: 'Handshake' },
+    { key: 'highfive',  title: 'High Five' },
+    { key: 'hipbump',   title: 'Hip Bump' },
+    { key: 'hug',       title: 'Hug' },
   ];
 
-  const grid         = document.getElementById('grid');
-  const modal        = document.getElementById('modal');
-  const closeBtn     = document.getElementById('closeBtn');
-  const doneBtn      = document.getElementById('doneBtn');
-  const anotherBtn   = document.getElementById('anotherBtn');
-  const sceneEl      = document.getElementById('scene');
-  const modalTitle   = document.getElementById('modalTitle');
-  const confettiHost = document.getElementById('confetti');
+  // ---- DOM wiring -----------------------------------------------------------
+  const grid       = document.getElementById('grid');
+  const modal      = document.getElementById('modal');
+  const modalCard  = document.getElementById('modalCard');
+  const closeBtn   = document.getElementById('closeBtn');
+  const doneBtn    = document.getElementById('doneBtn');
+  const anotherBtn = document.getElementById('anotherBtn');
+  const sceneEl    = document.getElementById('scene');
+  const titleEl    = document.getElementById('modalTitle');
+  const confettiEl = document.getElementById('confetti');
 
-  let currentGreeting = null;
+  let current = null;
 
-  greetings.forEach((g) => {
+  // Multi-color "Good Morning" banner
+  const colorize = (word, el, offset = 0) => {
+    [...word].forEach((ch, i) => {
+      const s = document.createElement('span');
+      s.textContent = ch;
+      s.style.color = PALETTE[(i + offset) % PALETTE.length];
+      el.appendChild(s);
+    });
+  };
+  colorize('Good',    document.getElementById('wordGood'),    0);
+  colorize('Morning', document.getElementById('wordMorning'), 4);
+
+  greetings.forEach((g, i) => {
+    const color = PALETTE[i % PALETTE.length];
+    g._color = color;
+
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'card';
+    card.style.setProperty('--frame', color);
     card.setAttribute('role', 'listitem');
     card.setAttribute('aria-label', g.title);
-    card.innerHTML = `<span class="emoji" aria-hidden="true">${g.cardEmoji}</span><span class="label">${g.title}</span>`;
+
+    const label = document.createElement('div');
+    label.className = 'card-label';
+    label.textContent = g.title;
+    label.style.color = color;
+
+    const sceneTile = document.createElement('div');
+    sceneTile.className = 'card-scene';
+    sceneTile.style.setProperty('--frame', color);
+    sceneTile.innerHTML = SCENES[g.key]();
+
+    card.appendChild(label);
+    card.appendChild(sceneTile);
     card.addEventListener('click', () => openCard(g));
     grid.appendChild(card);
   });
 
-  function buildSceneHTML(key, bubble) {
-    const b = `<div class="bubble">${bubble}</div>`;
-    switch (key) {
-      case 'hello':
-        return `${b}<span class="left">🧒</span><span class="hand">👋</span><span class="right">🧑</span>`;
-      case 'wave':
-        return `${b}<span class="center">👋</span>`;
-      case 'elbow':
-        return `${b}<span class="left">💪</span><span class="spark">✨</span><span class="right">💪</span>`;
-      case 'fistbump':
-        return `${b}<span class="left">👊</span><span class="spark">💥</span><span class="right">🤛</span>`;
-      case 'hug':
-        return `${b}<span class="center">🤗</span>` +
-               `<span class="heart" style="left:18%;animation-delay:0s">❤️</span>` +
-               `<span class="heart" style="left:48%;animation-delay:.6s">💖</span>` +
-               `<span class="heart" style="left:78%;animation-delay:1.2s">💕</span>`;
-      case 'handshake':
-        return `${b}<span class="center">🤝</span>`;
-      case 'highfive':
-        return `${b}<span class="left">✋</span><span class="burst">💥</span><span class="right">🤚</span>`;
-      case 'hipbump':
-        return `${b}<span class="left">💃</span><span class="star">✨</span><span class="right">🕺</span>`;
-      case 'smile':
-        return `${b}<span class="center">😊</span>` +
-               `<div class="orbit">` +
-                 `<span class="sparkle">✨</span>` +
-                 `<span class="sparkle">⭐</span>` +
-                 `<span class="sparkle">✨</span>` +
-                 `<span class="sparkle">⭐</span>` +
-               `</div>`;
-      case 'salute':
-        return `${b}<span class="center">🫡</span><span class="flag">🚩</span>`;
-      default:
-        return `${b}<span class="center">${currentGreeting?.cardEmoji || '☀️'}</span>`;
-    }
-  }
-
   function openCard(g) {
-    currentGreeting = g;
-    modalTitle.textContent = g.title;
-    sceneEl.className = 'scene ' + g.key;
-    // Reflow so re-clicking the same card replays the animation
-    void sceneEl.offsetWidth;
-    sceneEl.innerHTML = buildSceneHTML(g.key, g.bubble);
+    current = g;
+    titleEl.textContent = g.title;
+    modalCard.style.setProperty('--frame', g._color);
+    sceneEl.style.setProperty('--frame', g._color);
+    sceneEl.innerHTML = SCENES[g.key]();
     modal.classList.add('open');
-    burstConfetti();
+    burstConfetti(g._color);
     document.body.style.overflow = 'hidden';
   }
 
@@ -673,20 +654,17 @@
   anotherBtn.addEventListener('click', () => {
     let next;
     do { next = greetings[Math.floor(Math.random() * greetings.length)]; }
-    while (next === currentGreeting && greetings.length > 1);
+    while (next === current && greetings.length > 1);
     openCard(next);
   });
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
   });
 
-  function burstConfetti() {
-    confettiHost.innerHTML = '';
-    const colors = ['#ffb703', '#fb8500', '#8ecae6', '#219ebc', '#caffbf', '#ff70a6'];
+  function burstConfetti(highlight) {
+    confettiEl.innerHTML = '';
+    const colors = [highlight, ...PALETTE.filter(c => c !== highlight)].slice(0, 6);
     const count = 24;
     for (let i = 0; i < count; i++) {
       const s = document.createElement('span');
@@ -696,13 +674,10 @@
       s.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
       s.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
       s.style.background = colors[i % colors.length];
-      s.style.animationDelay = (Math.random() * 0.15) + 's';
-      confettiHost.appendChild(s);
+      s.style.animationDelay = (Math.random() * .15) + 's';
+      confettiEl.appendChild(s);
     }
   }
-
-  // PWA installability comes from the inlined manifest + icons + theme color above.
-  // No service worker is bundled in this single-file build.
 })();
 </script>
 </body>
